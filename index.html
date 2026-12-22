@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f3">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'">
+  <title>UNPAUSE · Make a screenshot move</title>
+  <meta name="description" content="Find registered animations in a screenshot, edit the originals and see how creators get paid on Algorand.">
+  <meta property="og:title" content="UNPAUSE · From JPEG to motion">
+  <meta property="og:description" content="Match four registered designs in your browser and see who got paid.">
+  <meta property="og:image" content="https://10234567z.github.io/unpause/cover.jpg">
+  <link rel="icon" href="./assets/mark-BA2R-2w3.svg">
+  <link rel="license" href="./notices.html">
+  <noscript><style>#sample,#upload,#open-art,#designs .quiet{display:none}</style></noscript>
+  <script type="module" crossorigin src="./assets/index-Xe4RWDbl.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/shared-B2lZg8UN.js">
+  <link rel="stylesheet" crossorigin href="./assets/shared-D0Fc5Y_M.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-GVTVdVBs.css">
+</head>
+<body class="compare">
+  <header>
+    <a class="wordmark" href="./" aria-label="UNPAUSE home"><svg viewBox="0 0 40 26" aria-hidden="true"><path d="M5 0h6L6 26H0zm10 0h6l-5 26h-6zm10 0 15 13-20 13z"/></svg>UNPAUSE</a>
+    <nav aria-label="Explore"><a href="#designs">Designs</a><a href="#payments">Payments</a></nav>
+  </header>
+  <main>
+    <section id="intro" aria-labelledby="title">
+      <h1 id="title">Make a<br>screenshot<br><em>move.</em></h1>
+      <p>Edit registered animations from a single image. See how each creator gets paid.</p>
+      <div class="buttons">
+        <button class="action" id="sample" disabled>Edit this JPEG <span aria-hidden="true">↗</span></button>
+        <a href="./demo/" class="quiet film-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>Play film</a>
+      </div>
+      <noscript>Enable JavaScript to match and edit images.</noscript>
+    </section>
+
+    <section class="stage" aria-label="Design preview">
+      <div id="art">
+        <canvas width="540" height="540" id="can" role="img" aria-label="Citrus Crush can"></canvas>
+        <canvas width="540" height="540" id="type" role="img" aria-label="Liquid Chrome lettering"></canvas>
+        <canvas width="540" height="540" id="vinyl" role="img" aria-label="B-Side vinyl artwork" hidden></canvas>
+        <canvas width="540" height="540" id="clip" role="img" aria-label="Prism preview" hidden></canvas>
+        <div class="handles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <img id="original" src="./collage.jpg" alt="The original JPEG: a Zest can beside chrome lettering reading Fresh" width="1080" height="540">
+        <button id="open-art" aria-label="Edit the sample designs" disabled></button>
+      </div>
+      <div class="transport" hidden>
+        <button id="toggle" aria-label="Pause animation" title="Pause animation">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path class="pause" d="M4 2h4v14H4zm7 0h4v14h-4z"/><path class="play" d="M4 2v14l12-7z"/></svg>
+        </button>
+        <input type="range" id="scrub" min="0" max="95" step="1" value="0" aria-label="Animation frame">
+        <span>04s</span>
+        <button id="compare" aria-pressed="false">Original</button>
+      </div>
+    </section>
+
+    <section id="inspector" hidden aria-label="Edit matched designs">
+      <div class="toolbar">
+        <button id="close" class="quiet">← Back</button>
+        <button id="reset" class="quiet">Reset</button>
+      </div>
+      <h2 id="matches" tabindex="-1"></h2>
+      <div id="layers"></div>
+      <template id="layer">
+        <fieldset>
+          <legend class="sr"></legend>
+          <label class="line"><input type="checkbox" checked> <span class="name"></span><span class="price"></span></label>
+          <div class="inputs">
+            <input type="text" maxlength="12" autocomplete="off" spellcheck="false">
+            <label class="picker"><input type="color"></label>
+          </div>
+        </fieldset>
+      </template>
+      <div class="line fee">Rendering <span class="price" id="fee"></span></div>
+      <div class="line total">Price preview <output class="price" id="total"></output></div>
+      <div id="algo"></div>
+      <a href="./demo/#checkout" class="action">See a checkout <span aria-hidden="true">↗</span></a>
+    </section>
+    <div id="drop">
+      <button id="upload" class="quiet" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></svg>Match an image</button>
+      <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+      <a href="./collage.jpg" download="UNPAUSE.jpg" class="quiet" id="download">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Get JPEG</a>
+    </div>
+    <p role="status" id="status" aria-live="polite"></p>
+  </main>
+  <section class="library" id="designs" aria-labelledby="library-title">
+    <div class="line">
+      <h2 id="library-title">Designs</h2>
+      <a href="#edit/all" class="quiet">Edit all four ↗</a>
+    </div>
+    <div class="posters"><article>
+      <a class="poster" href="./designs/can.jpg" data-edit="can" aria-label="Citrus Crush">
+        <img src="./designs/can.jpg" alt="" width="540" height="540" loading="lazy">
+        <strong>Citrus Crush <span aria-hidden="true">↗</span></strong>
+      </a>
+      <div class="line">
+        <details>
+          <summary>0.50 UPL</summary>
+          Published · Round 13
+          <code>GXSG2ED6VC355P4IKUQ3SIJDMUIHSU4WH433UBKQBZJIKBR54S3A</code>
+          Creator<code>DJPE6SBLG3L5HVN72OZ3OSPCT4UPJG3QYZN2SCZ5ERMBFFQNXDQJV67F5Y</code>
+        </details>
+        <a href="./designs/can.jpg" download="Citrus Crush.jpg" aria-label="Download Citrus Crush JPEG" title="Download JPEG">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+        </a>
+      </div>
+    </article><article>
+      <a class="poster" href="./designs/type.jpg" data-edit="type" aria-label="Liquid Chrome">
+        <img src="./designs/type.jpg" alt="" width="540" height="540" loading="lazy">
+        <strong>Liquid Chrome <span aria-hidden="true">↗</span></strong>
+      </a>
+      <div class="line">
+        <details>
+          <summary>0.30 UPL</summary>
+          Published · Round 14
+          <code>76K5VIXU2WNWORJK4FUNEMRTEIGE7CWH3XBWDNKHZSNTV2CANJZA</code>
+          Creator<code>APICKVGV7SOFSWLRTAYCINHPHYM73FGL5FL3DG5Z3VOJMW2FV7XVRIADCU</code>
+        </details>
+        <a href="./designs/type.jpg" download="Liquid Chrome.jpg" aria-label="Download Liquid Chrome JPEG" title="Download JPEG">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+        </a>
+      </div>
+    </article><article>
+      <a class="poster" href="./designs/vinyl.jpg" data-edit="vinyl" aria-label="B-Side">
+        <img src="./designs/vinyl.jpg" alt="" width="540" height="540" loading="lazy">
+        <strong>B-Side <span aria-hidden="true">↗</span></strong>
+      </a>
+      <div class="line">
+        <details>
+          <summary>0.40 UPL</summary>
+          Published · Round 15
+          <code>GWORTUIWWAHAUGSOSN7JXUFCUSV2UNLZ74LUTVJBXPPU34TH4Z6A</code>
+          Creator<code>3V7OK5DJHIWP5YY2AASKC22DFLGDJ2KI5RBXDUHMEAGAXYKMSNH26LLTAU</code>
+        </details>
+        <a href="./designs/vinyl.jpg" download="B-Side.jpg" aria-label="Download B-Side JPEG" title="Download JPEG">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+        </a>
+      </div>
+    </article><article>
+      <a class="poster" href="./designs/clip.jpg" data-edit="clip" aria-label="Prism">
+        <img src="./designs/clip.jpg" alt="" width="540" height="540" loading="lazy">
+        <strong>Prism <span aria-hidden="true">↗</span></strong>
+      </a>
+      <div class="line">
+        <details>
+          <summary>0.40 UPL</summary>
+          Published · Round 32
+          <code>S6LGDPU42QYXYF3NS2LTVMWXTBXN4MQSB6FXXZUJDFCLC4SINOPQ</code>
+          Creator<code>3V7OK5DJHIWP5YY2AASKC22DFLGDJ2KI5RBXDUHMEAGAXYKMSNH26LLTAU</code>
+        </details>
+        <a href="./designs/clip.jpg" download="Prism.jpg" aria-label="Download Prism JPEG" title="Download JPEG">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+        </a>
+      </div>
+    </article></div>
+  </section>
+  <section class="library" id="payments" aria-labelledby="history-title">
+    <div class="line">
+      <h2 id="history-title">Recorded payments</h2>
+      <span>Algorand LocalNet · Test tokens</span>
+    </div>
+    <details data-round="30">
+      <summary>
+        <span>Round 30</span><strong>Liquid Chrome + Citrus Crush</strong>
+        <b>1.00 UPL</b>
+      </summary>
+      <div class="receipt">
+        <div><div class="line">Liquid Chrome<span>0.30</span></div><code>APICKVGV7SOFSWLRTAYCINHPHYM73FGL5FL3DG5Z3VOJMW2FV7XVRIADCU</code><div class="line">Citrus Crush<span>0.50</span></div><code>DJPE6SBLG3L5HVN72OZ3OSPCT4UPJG3QYZN2SCZ5ERMBFFQNXDQJV67F5Y</code><div class="line">Renderer<span>0.20</span></div><code>IRGMOXLP77ABL5CF5BXZYSIY7JYBSPMQECIT3JIV2AR7OBACR2FC4HOVMM</code>
+          <div class="line">Total<b>1.00 UPL</b></div>
+          <p>+ 0.0189 local ALGO storage · 0.006 fees</p>
+        </div>
+        <div>Transfer ID<code>N5SHJ4DCXH3ZWNI7XGQ7MXBQQKAGASMKULSACR4YQ5H2DCO2IPKQ</code>
+      App call ID<code>73TC5L2EDFVMFP34CHLTUQURUPZSV4CAHUHDIUB7KM3FQJOY7DMA</code>
+      MP4 SHA-256<code>3a908ce7d840687e22a096bf751242366e9e7eec1893e7f134e17cc572952f5c</code>LocalNet · App 1014 · ASA 1002</div>
+      </div>
+    </details><details data-round="31">
+      <summary>
+        <span>Round 31</span><strong>Liquid Chrome · Agent</strong>
+        <b>0.50 UPL</b>
+      </summary>
+      <div class="receipt">
+        <div><div class="line">Liquid Chrome<span>0.30</span></div><code>APICKVGV7SOFSWLRTAYCINHPHYM73FGL5FL3DG5Z3VOJMW2FV7XVRIADCU</code><div class="line">Renderer<span>0.20</span></div><code>IRGMOXLP77ABL5CF5BXZYSIY7JYBSPMQECIT3JIV2AR7OBACR2FC4HOVMM</code>
+          <div class="line">Total<b>0.50 UPL</b></div>
+          <p>+ 0.0189 local ALGO storage · 0.005 fees</p>
+        </div>
+        <div>Transfer ID<code>VZ7FOTCQT2Y5JWQ4KBLXQWSTGZL2EUF6OLLV754TWYTTCHQXHWFA</code>
+      App call ID<code>NIJ6CE7W5SOVNHVW3MS6V2NHAGSJM3OUWZERA6ZFDGDKYKVDOGSQ</code>
+      MP4 SHA-256<code>c2c490b8e9e82ccd57ab4d0ee10dd84a3a3a9b784ddcb949b979c276accb0475</code>LocalNet · App 1014 · ASA 1002</div>
+      </div>
+    </details><details data-round="33">
+      <summary>
+        <span>Round 33</span><strong>Prism</strong>
+        <b>0.60 UPL</b>
+      </summary>
+      <div class="receipt">
+        <div><div class="line">Prism<span>0.40</span></div><code>3V7OK5DJHIWP5YY2AASKC22DFLGDJ2KI5RBXDUHMEAGAXYKMSNH26LLTAU</code><div class="line">Renderer<span>0.20</span></div><code>IRGMOXLP77ABL5CF5BXZYSIY7JYBSPMQECIT3JIV2AR7OBACR2FC4HOVMM</code>
+          <div class="line">Total<b>0.60 UPL</b></div>
+          <p>+ 0.0189 local ALGO storage · 0.005 fees</p>
+        </div>
+        <div>Transfer ID<code>W6E2E574A5RXP2TKIEE7FO2FNX2XNJGLAK5WU6CNL3NB6SMZRCYA</code>
+      App call ID<code>EH4TNVTIS6TZON2IMLMNTKTYYI7JVU6T5HEFO4UARMUIO4GW4OCQ</code>
+      MP4 SHA-256<code>4f8b569b8fc55b1cd4cd91b882c276432621a0214472182e9e5259a33e9218f8</code>LocalNet · App 1014 · ASA 1002</div>
+      </div>
+    </details>
+  </section>
+  <footer>
+    <span>Interactive preview · No payments here</span>
+    <a href="./notices.html">Credits</a>
+  </footer>
+</body>
+</html>
